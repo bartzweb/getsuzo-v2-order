@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GETSUZO BUG APK - NEON BLUE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden}
+
+/* BG GRID BIRU TERANG */
+.bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(0,255,255,0.12) 1px, transparent 1px),linear-gradient(90deg, rgba(0,255,255,0.12) 1px, transparent 1px);background-size: 40px 40px;animation: gridMove 18s linear infinite;z-index:-2}
+@keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(40px,40px)}}
+
+/* BINARY 3D */
+#binary-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;perspective:400px}
+.binary{position:absolute;color:#00ffff;font-size:16px;animation:fall3d 6s linear infinite;text-shadow:0 0 20px #00ffff,0 0 40px #00ffff}
+@keyframes fall3d{0%{transform:translateZ(-180px) translateY(-100vh)}100%{transform:translateZ(180px) translateY(100vh)}}
+
+/* LOADING */
+.loading-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9999;animation: fadeOut 0.8s ease 2.5s forwards}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+.loading-text{font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:900;background:linear-gradient(90deg,#00ffff,#fff,#00e5ff,#00ffff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation: gradientSlide 1.8s linear infinite;letter-spacing:3px;text-shadow:0 0 40px #00ffff}
+@keyframes gradientSlide{to{background-position:200% center}}
+.loading-bar{width:260px;height:4px;background:rgba(0,255,255,0.25);border-radius:10px;margin-top:20px;overflow:hidden;position:relative}
+.loading-bar::before{content:'';position:absolute;height:100%;width:0%;background:linear-gradient(90deg,#00ffff,#00e5ff);animation: loadingProgress 2.5s ease forwards;box-shadow:0 0 25px #00ffff}
+@keyframes loadingProgress{to{width:100%}}
+.loading-sub{margin-top:12px;font-size:0.8rem;color:#00ffff;opacity:0.8;animation: blink 1.3s infinite}
+@keyframes blink{0%,100%{opacity:0.8}50%{opacity:0.2}}
+
+/* CONTENT */
+.container{max-width:600px;margin:0 auto;padding:18px;opacity:0;animation: fadeInContent 1s ease 2.6s forwards}
+@keyframes fadeInContent{to{opacity:1}}
+
+.banner{background:linear-gradient(135deg, rgba(0,255,255,0.18) 0%, rgba(0,229,255,0.08) 100%);border:2px solid transparent;border-radius:16px;padding:25px;text-align:center;margin-bottom:25px;position:relative;overflow:hidden;backdrop-filter: blur(10px)}
+.banner::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(45deg,#00ffff,#00e5ff,#00ffff);border-radius:16px;z-index:-1;animation: borderRotate 2.5s linear infinite}
+@keyframes borderRotate{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.banner h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.4rem;background:linear-gradient(90deg,#00ffff,#fff,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;letter-spacing:2px;animation:glitch 2s infinite}
+@keyframes glitch{0%,100%{text-shadow:0 0 25px #00ffff}33%{text-shadow:-2px 0 #ff00ff,2px 0 #00ffff}66%{text-shadow:2px 0 #ff00ff,-2px 0 #00ffff}}
+.banner p{color:#00ffff;font-size:0.85rem;opacity:0.9;text-shadow:0 0 8px #00ffff}
+
+.section-title{margin:25px 0 15px;font-size:1.15rem;color:#00ffff;font-family:'Orbitron',sans-serif;font-weight:900;text-align:center;text-shadow:0 0 20px #00ffff;letter-spacing:2px}
+
+/* PAKET CARD KECIL */
+.paket-card{background:rgba(0,255,255,0.08);border:2px solid rgba(0,255,255,0.5);border-radius:14px;padding:18px;margin-bottom:14px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;backdrop-filter: blur(8px)}
+.paket-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,255,255,0.6),transparent);transition:0.7s}
+.paket-card:hover::before{left:100%}
+.paket-card:hover{transform:translateY(-5px) scale(1.02);border-color:#00ffff;box-shadow:0 0 35px #00ffff;background:rgba(0,255,255,0.15)}
+
+.paket-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.paket-name{font-size:1.2rem;font-weight:900;font-family:'Orbitron',sans-serif;color:#00ffff;text-shadow:0 0 15px #00ffff}
+.paket-price{font-size:1.35rem;font-weight:900;color:#00ffff;text-shadow:0 0 20px #00ffff}
+.paket-durasi{color:#00e5ff;font-size:0.85rem;margin-bottom:10px;opacity:0.95;text-shadow:0 0 6px #00e5ff}
+
+/* BENEFIT KECIL */
+.benefit-title{color:#fff;font-size:0.9rem;margin:8px 0 6px;font-weight:900;font-family:'Orbitron',sans-serif;text-shadow:0 0 10px #00ffff}
+.benefit-list{list-style:none;border-top:1px solid rgba(0,255,255,0.3);padding-top:8px;margin-top:8px}
+.benefit-list li{color:#ddd;font-size:0.82rem;margin:5px 0;padding-left:20px;position:relative;line-height:1.4}
+.benefit-list li::before{content:'✓';position:absolute;left:0;color:#00ffff;font-weight:900;font-size:1rem;text-shadow:0 0 8px #00ffff}
+
+.divider{text-align:center;margin:15px 0;color:#00ffff;font-size:1.1rem;opacity:0.6;text-shadow:0 0 8px #00ffff}
+
+/* CONTACT KECIL */
+.contact-box{background:linear-gradient(135deg,rgba(0,255,255,0.15) 0%,rgba(0,229,255,0.08) 100%);border:2px solid #00ffff;border-radius:16px;padding:20px;margin-top:25px;text-align:center;box-shadow:0 0 30px rgba(0,255,255,0.4)}
+.contact-text{color:#00ffff;font-size:0.95rem;margin-bottom:8px;font-weight:900;text-shadow:0 0 8px #00ffff}
+.contact-num{font-size:1.3rem;font-weight:900;letter-spacing:1px;color:#00ffff;text-shadow:0 0 20px #00ffff;margin:8px 0}
+
+.btn{display:block;width:100%;padding:14px;border-radius:40px;text-align:center;font-weight:900;text-decoration:none;background:linear-gradient(90deg,#00ffff,#00e5ff);color:#000;transition:all 0.3s;margin-top:12px;cursor:pointer;font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:0.95rem;box-shadow:0 0 30px #00ffff}
+.btn:hover{box-shadow:0 0 50px #00ffff;transform:scale(1.03)}
+
+.btn-telegram{background:linear-gradient(90deg,#0088cc,#00aaff);color:#fff;box-shadow:0 0 30px #00aaff}
+.btn-telegram:hover{box-shadow:0 0 50px #00aaff}
+
+.footer{text-align:center;margin-top:25px;font-size:0.7rem;opacity:0.6;color:#00ffff}
+
+/* POPUP */
+.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.98);backdrop-filter: blur(8px);display:none;align-items:center;justify-content:center;z-index:999}
+.popup.active{display:flex}
+.popup-box{background:linear-gradient(135deg,#001a1a 0%,#000 100%);border:2px solid #00ffff;border-radius:16px;padding:24px;width:90%;max-width:340px;text-align:center;box-shadow:0 0 50px #00ffff}
+.popup-box h3{font-family:'Orbitron',sans-serif;color:#00ffff;margin-bottom:12px;font-size:1.2rem;text-shadow:0 0 15px #00ffff}
+.pay-num{font-size:1.4rem;font-weight:900;color:#00ffff;letter-spacing:2px;margin:14px 0;text-shadow:0 0 25px #00ffff}
+.btn-popup{width:100%;background:linear-gradient(90deg,#00ffff,#00e5ff);color:#000;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;font-family:'Orbitron',sans-serif;letter-spacing:1px;transition:0.3s;font-size:0.9rem}
+.btn-popup:hover{box-shadow:0 0 30px #00ffff;transform:scale(1.04)}
+.btn-cancel{background:transparent;border:2px solid #00ffff;color:#00ffff;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-grid"></div>
+<div id="binary-bg"></div>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen">
+    <div class="loading-text">GETSUZO ACCESS</div>
+    <div class="loading-bar"></div>
+    <div class="loading-sub">Initializing System...</div>
+</div>
+
+<!-- POPUP PEMBAYARAN -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h3>⚡ KONFIRMASI ⚡</h3>
+        <p style="color:#00e5ff;font-size:0.85rem">Transfer ke DANA/GOPAY:</p>
+        <div class="pay-num">0882-8678-1325</div>
+        <p style="color:#00e5ff;font-size:0.8rem;margin:8px 0">Paket:</p>
+        <p id="selected-paket" style="font-weight:bold;font-size:1rem;color:#fff;margin-bottom:12px"></p>
+        <button class="btn-popup" onclick="kirimBukti()">📤 KIRIM BUKTI</button>
+        <button class="btn-popup btn-cancel" onclick="closePopup()">BATAL</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="banner">
+        <h1>𝗡𝗘𝗪 𝗔𝗣𝗞 𝗕𝗨𝗚 𝙂𝙀𝙏𝙎𝙐𝙕𝙊👾</h1>
+        <p>━━━━━━━━</p>
+        <p>⚡ STABIL • FAST RESPON • ANTI DC ⚡</p>
+    </div>
+
+    <div class="section-title">• 𝗟𝗜𝗦𝗧 𝗛𝗔𝗥𝗚𝗔 𝙂𝙀𝙏𝙎𝙐𝙕𝙊💣</div>
+
+    <!-- MEMBER 10K -->
+    <div class="paket-card" onclick="selectPaket('MEMBER', 10000, '20 HARI')">
+        <div class="paket-header">
+            <span class="paket-name">👻 𝙈𝙀𝙈𝘽𝙀𝙍</span>
+            <span class="paket-price">10K</span>
+        </div>
+        <div class="paket-durasi">20 HARI</div>
+        <div class="benefit-title">𝐁𝐄𝐍𝐄𝐅𝐈𝐓</div>
+        <ul class="benefit-list">
+            <li>ᴀᴋsᴇs ᴀᴘᴋ</li>
+            <li>ᴀᴋsᴇs ᴀᴋᴜɴ</li>
+            <li>ʙᴜɢ sᴇᴘᴜᴀsɴʏᴀ</li>
+            <li>ғʀᴇ ᴜᴘᴅᴀᴛᴇ</li>
+        </ul>
+    </div>
+
+    <!-- MEMBER 15K -->
+    <div class="paket-card" onclick="selectPaket('MEMBER', 15000, '40 HARI')">
+        <div class="paket-header">
+            <span class="paket-name">👻 𝙈𝙀𝙈𝘽𝙀𝙍</span>
+            <span class="paket-price">15K</span>
+        </div>
+        <div class="paket-durasi">40 HARI</div>
+        <div class="benefit-title">𝐁𝐄𝐍𝐄𝐅𝐈𝐓</div>
+        <ul class="benefit-list">
+            <li>ᴀᴋsᴇs ᴀᴘᴋ</li>
+            <li>ᴀᴋsᴇs ᴀᴋᴜɴ</li>
+            <li>ʙᴜɢ sᴇᴘᴜᴀsɴʏᴀ</li>
+            <li>ғʀᴇ ᴜᴘᴅᴀᴛᴇ</li>
+        </ul>
+    </div>
+
+    <!-- MEMBER 25K -->
+    <div class="paket-card" onclick="selectPaket('MEMBER', 25000, 'PERMANEN')">
+        <div class="paket-header">
+            <span class="paket-name">👻 𝙈𝙀𝙈𝘽𝙀𝙍</span>
+            <span class="paket-price">25K</span>
+        </div>
+        <div class="paket-durasi">PERMANEN ♾️</div>
+        <div class="benefit-title">𝐁𝐄𝐍𝐄𝐅𝐈𝐓</div>
+        <ul class="benefit-list">
+            <li>ᴀᴋsᴇs ᴀᴘᴋ</li>
+            <li>ᴀᴋsᴇs ᴀᴋᴜɴ</li>
+            <li>ʙᴜɢ sᴇᴘᴜᴀsɴʏᴀ</li>
+            <li>ғʀᴇ ᴜᴘᴅᴀᴛᴇ</li>
+        </ul>
+    </div>
+
+    <div class="divider">◦•●◉✿.✿◉●•◦</div>
+
+    <!-- RESELLER 35K -->
+    <div class="paket-card" onclick="selectPaket('RESELLER', 35000, '1 BULAN')">
+        <div class="paket-header">
+            <span class="paket-name">🔮 𝙍𝙀𝙎𝙀𝙇𝙀𝙍</span>
+            <span class="paket-price">35K</span>
+        </div>
+        <div class="paket-durasi">1 BULAN</div>
+        <div class="benefit-title">𝐁𝐄𝐍𝐄𝐅𝐈𝐓</div>
+        <ul class="benefit-list">
+            <li>ᴀᴋsᴇs ᴀᴋᴜɴ</li>
+            <li>ᴀᴋsᴇs ᴊᴜᴀʟᴀɴ ᴀᴘᴋ</li>
+            <li>ᴀᴋsᴇs ᴀᴘᴋ</li>
+            <li>ғʀᴇ ᴜᴘᴅᴀᴛᴇ</li>
+            <li>ʙᴜɢ sᴇᴘᴜᴀsɴʏᴀ</li>
+        </ul>
+    </div>
+
+    <!-- RESELLER 40K -->
+    <div class="paket-card" onclick="selectPaket('RESELLER', 40000, 'PERMANEN')">
+        <div class="paket-header">
+            <span class="paket-name">🔮 𝙍𝙀𝙎𝙀𝙇𝙀𝙍</span>
+            <span class="paket-price">40K</span>
+        </div>
+        <div class="paket-durasi">PERMANEN ♾️</div>
+        <div class="benefit-title">𝐁𝐄𝐍𝐄𝐅𝐈𝐓</div>
+        <ul class="benefit-list">
+            <li>ᴀᴋsᴇs ᴀᴋᴜɴ</li>
+            <li>ᴀᴋsᴇs ᴊᴜᴀʟᴀɴ ᴀᴘᴋ</li>
+            <li>ᴀᴋsᴇs ᴀᴘᴋ</li>
+            <li>ғʀᴇ ᴜᴘᴅᴀᴛᴇ</li>
+            <li>ʙᴜɢ sᴇᴘᴜᴀsɴʏᴀ</li>
+        </ul>
+    </div>
+
+    <div class="divider">◦•●◉✿.✿◉●•◦</div>
+
+    <!-- PARTNER 50K -->
+    <div class="paket-card" onclick="selectPaket('PARTNER', 50000, 'PERMANEN')">
+        <div class="paket-header">
+            <span class="paket-name">💎 𝙋𝘼𝙍𝙏𝙉𝙀𝙍</span>
+            <span class="paket-price">50K</span>
+        </div>
+        <div class="paket-durasi">PERMANEN ♾️</div>
+        <div class="benefit-title">𝐁𝐄𝐍𝐄𝐅𝐈𝐓</div>
+        <ul class="benefit-list">
+            <li>ᴀᴋsᴇs ᴀᴋᴜɴ</li>
+            <li>ᴀᴋsᴇs ᴀᴘᴋ</li>
+            <li>ᴀᴋsᴇs ᴊᴜᴀʟᴀɴ</li>
+            <li>ғʀᴇ ᴜᴘᴅᴀᴛᴇ</li>
+            <li>ᴏᴘᴇɴ ʀᴇs</li>
+            <li>ʙᴜɢ sᴇᴘᴜᴀsɴʏᴀ</li>
+        </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-box">
+        <div class="contact-text">MINAT? PM AJA</div>
+        <div>📱 WA:</div>
+        <div class="contact-num">+62 821-7648-434</div>
+        <a href="https://wa.me/628217648434" class="btn">CHAT WHATSAPP</a>
+        
+        <div style="margin-top:15px;color:#00e5ff;font-size:0.9rem;font-weight:700">✈️ TELEGRAM:</div>
+        <div class="contact-num">@bartzforyou</div>
+        <a href="https://t.me/bartzforyou" class="btn btn-telegram" target="_blank">CHAT TELEGRAM</a>
+    </div>
+
+    <div class="footer">
+        <p>🔥 GETSUZO - AKSES TERBARU 🔥</p>
+        <p>© BARTZ STORE 2026</p>
+    </div>
+</div>
+
+<script>
+// BINARY 3D BIRU TERANG
+const binaryBg = document.getElementById('binary-bg');
+for(let i=0;i<80;i++){
+    let span = document.createElement('span');
+    span.className = 'binary';
+    span.style.left = Math.random()*100 + '%';
+    span.style.animationDelay = Math.random()*6 + 's';
+    span.style.fontSize = (12 + Math.random()*6) + 'px';
+    span.innerText = Math.random() > 0.5 ? '1' : '0';
+    binaryBg.appendChild(span);
+}
+
+// POPUP LOGIC
+const popup = document.getElementById('popup');
+const selectedPaketEl = document.getElementById('selected-paket');
+let currentPaket = {name: '', price: 0, durasi: ''};
+
+function selectPaket(name, price, durasi){
+    currentPaket = {name, price, durasi};
+    selectedPaketEl.innerHTML = `${name} - Rp ${price.toLocaleString('id-ID')} ${durasi}`;
+    popup.classList.add('active');
+}
+
+function closePopup(){popup.classList.remove('active')}
+
+function kirimBukti(){
+    const msg = `Halo Admin GETSUZO👾%0A%0ASAYA SUDAH TRANSFER ✅%0A%0APaket: ${currentPaket.name}%0AHarga: Rp ${currentPaket.price.toLocaleString('id-ID')}%0ADurasi: ${currentPaket.durasi}%0ANo Tujuan: 0882-8678-1325%0A%0A[Lampirkan bukti transfer]%0AMohon cek & kirim aksesnya 🙏`;
+    window.open(`https://wa.me/628217648434?text=${msg}`, '_blank');
+    closePopup();
+}
+
+popup.addEventListener('click', (e)=>{if(e.target==popup) closePopup()});
+</script>
+</body>
+</html>
